@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DouDii ♥</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1:#050512;
+      --bg2:#0b0f2a;
+      --text:#e6e6ff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      font-family:sans-serif;
+      background: radial-gradient(1200px 700px at 70% 20%, #1a1a3a55, transparent 70%),
+                  radial-gradient(1000px 600px at 20% 80%, #22003366, transparent 70%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow:hidden;
+      color:var(--text);
+    }
+
+    /* النجوم */
+    .stars, .shooting-stars{position:fixed; inset:0; pointer-events:none;}
+    .stars i{
+      position:absolute; background:#fff; border-radius:50%;
+      animation: fall linear infinite;
+    }
+    @keyframes fall{
+      from{ transform:translateY(-10vh); opacity:0 }
+      10%{opacity:1}
+      to{ transform:translateY(110vh); opacity:0 }
+    }
+    .shooting-stars i{
+      position:absolute; width:120px; height:2px;
+      background:linear-gradient(90deg,#fff,transparent);
+      top:-10px;
+      animation:shoot 4s linear infinite;
+    }
+    @keyframes shoot{
+      from{ transform:translateX(-150px) translateY(0) rotate(45deg); opacity:1 }
+      to{ transform:translateX(100vw) translateY(100vh) rotate(45deg); opacity:0 }
+    }
+
+    /* الكادر */
+    .card{
+      background:rgba(255,255,255,0.05);
+      border-radius:20px;
+      padding:30px 50px;
+      text-align:center;
+      box-shadow:0 15px 40px rgba(0,0,0,0.6), inset 0 0 15px rgba(255,255,255,0.08);
+      backdrop-filter:blur(8px);
+      animation:fadeIn 1s ease-out;
+    }
+    @keyframes fadeIn{from{opacity:0; transform:translateY(20px);}to{opacity:1; transform:translateY(0);}}
+
+    /* DouDii */
+    h1{
+      font-family:'Great Vibes', cursive;
+      font-size:clamp(40px,6vw,80px);
+      margin:20px 0 10px 0;
+      background: linear-gradient(90deg,#fff,#cbbcff,#9b5cff,#fff);
+      -webkit-background-clip:text; color:transparent;
+      filter: drop-shadow(0 0 12px #7c4dff55);
+    }
+    .tag{
+      font-family:'Great Vibes', cursive;
+      font-size:clamp(16px,3vw,26px);
+      color:#fff;
+      margin-top:5px;
+    }
+
+    /* القلب */
+    .heart{
+      font-size:clamp(80px,12vw,160px);
+      animation: beat 1.6s ease-in-out infinite, colorShift 6s linear infinite;
+      filter: drop-shadow(0 0 20px #ff2d55aa);
+    }
+    @keyframes beat{
+      0%,100%{transform:scale(1);}
+      30%{transform:scale(1.2);}
+      60%{transform:scale(0.9);}
+    }
+    @keyframes colorShift{
+      0%{color:#ff2d55;}
+      50%{color:#9b5cff;}
+      100%{color:#ff2d55;}
+    }
+
+    /* BY BOUBOU */
+    .foot{
+      position:fixed; bottom:15px; text-align:center;
+      width:100%; font-size:16px; font-weight:bold;
+      color:white;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="shooting-stars" id="shooting"></div>
+
+  <div class="card">
+    <div class="heart">🫀</div>
+    <h1>DouDii</h1>
+    <div class="tag">From a heart that loves you ❤️</div>
+  </div>
+
+  <div class="foot">BY BOUBOU</div>
+
+  <script>
+    // النجوم
+    const stars=document.getElementById('stars');
+    for(let i=0;i<200;i++){
+      const s=document.createElement('i');
+      const size=Math.random()*2;
+      s.style.width=size+'px';
+      s.style.height=size+'px';
+      s.style.left=Math.random()*100+'vw';
+      s.style.animationDuration=(5+Math.random()*10)+'s';
+      s.style.animationDelay=(-Math.random()*15)+'s';
+      stars.appendChild(s);
+    }
+
+    // الشهب
+    const shooting=document.getElementById('shooting');
+    setInterval(()=>{
+      const sh=document.createElement('i');
+      sh.style.left=Math.random()*100+'vw';
+      sh.style.animationDuration=(3+Math.random()*2)+'s';
+      shooting.appendChild(sh);
+      setTimeout(()=>sh.remove(),4000);
+    },2500);
+
+    // قلوب صغيرة عند الضغط
+    window.addEventListener('click', (e)=>{
+      const h=document.createElement('div');
+      h.textContent='👑';
+      h.style.position='fixed';
+      h.style.left=e.clientX+'px';
+      h.style.top=e.clientY+'px';
+      h.style.fontSize='20px';
+      h.style.pointerEvents='none';
+      document.body.appendChild(h);
+      const dx=(Math.random()-0.5)*100; 
+      const dy=-80 - Math.random()*50;
+      h.animate([
+        { transform:'translate(0,0) scale(0.8)', opacity:1 },
+        { transform:`translate(${dx}px, ${dy}px) scale(1.6)`, opacity:0 }
+      ], { duration: 1200, easing:'ease-out', fill:'forwards' }).onfinish=()=>h.remove();
+    });
+  </script>
+</body>
+</html>
